@@ -1,0 +1,16 @@
+{
+  "name": "personal-finance-goals",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/web",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "start:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "start:mobile": "npm --workspace apps/mobile run start"
+  }
+}
+

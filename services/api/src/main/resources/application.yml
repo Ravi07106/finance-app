@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: personal-finance-api
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/pf_goal_tracking}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    accessTokenTtlSeconds: ${ACCESS_TOKEN_TTL_SECONDS:900}
+    refreshTokenTtlSeconds: ${REFRESH_TOKEN_TTL_SECONDS:604800}
+    issuer: ${JWT_ISSUER:personal-finance}
+    # Must be long enough for HS256 (at least 32 bytes recommended).
+    accessSecret: ${JWT_ACCESS_SECRET:change-me-change-me-access-secret-please}
+    refreshSecret: ${JWT_REFRESH_SECRET:change-me-change-me-refresh-secret-please}
+  expo:
+    pushApiUrl: ${EXPO_PUSH_API_URL:https://exp.host/--/api/v2/push/send}
+    accessToken: ${EXPO_ACCESS_TOKEN:}
+
+logging:
+  level:
+    com.personalfinance: INFO
+
+springdoc:
+  api-docs:
+    path: /api-docs
+
